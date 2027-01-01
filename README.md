@@ -1,6 +1,6 @@
 # MediChum
 
-MediChum gives a pharmacy its own website, where customers see which medicines are in the shop this week. The shopkeeper updates it with one file, and can ask an AI about years of old bills.
+MediChum gives a pharmacy its own website, where customers see which medicines are in the shop this week. The shop keeps it up to date itself: once a week the shopkeeper uploads the stock file on the dashboard. The same dashboard answers questions about years of old bills.
 
 **[See the website](https://medichum.vercel.app)** or **[try the shopkeeper's dashboard](https://medichum.vercel.app/dashboard)**. Both are open to everyone, without an account. To get it for your own pharmacy, [write to me](#get-it-for-your-pharmacy).
 
@@ -18,19 +18,31 @@ The stock is the hard part. The sample shop in this demo has about 2,900 medicin
 
 | Problem | What MediChum does |
 |---|---|
-| The stock changes every week | The shopkeeper uploads the stock file, in Excel or CSV. Batches are joined and expired ones left out. |
+| The stock changes every week | The shopkeeper uploads the stock file. Batches are joined and expired ones left out. |
 | A wrong file could go online | The shopkeeper sees what will change before publishing, gets a warning if the list is suddenly much shorter, and can put an older list back. |
 | Customers can't tell how old a list is | The date is on the first screen. After seven days the website says that the list is late. |
 | Licence, pharmacist and QR code must be shown | Licence and pharmacist are on the first screen too, and there is a card with the QR code to print for the counter. |
 | "How much Becosules did we buy in three years?" means going through old bills | The shopkeeper types the question. The answer comes with the bills it was taken from. |
 
+## The shop does the weekly work itself
+
+After the set-up, the shop needs no help with its stock. On the dashboard, the shopkeeper:
+
+1. chooses the stock file saved from the billing software (.xlsx or .csv)
+2. checks what ran out, what came back and which prices changed
+3. presses "Publish this list", and customers see the new stock
+
 ![Checking a stock file before it is published: what ran out, what came back and what has another price](pictures/upload.png)
+
+Putting an older list back, looking up a medicine or an old bill, asking the AI and printing the counter card are done in the same way. You can try the upload in the demo now. It offers a sample file, and only you see what you publish.
+
+## What customers see
 
 Customers can search by medicine, composition or company, in English or Hindi. They see whether a medicine is available and its printed maximum price (MRP). Quantities and purchase prices stay with the shop.
 
-| The website in Hindi, at night | The card for the counter |
-|---|---|
-| <img src="pictures/website-phone.png" alt="The Hindi website on a phone in night mode" width="270"> | <img src="pictures/counter-card.png" alt="A card with a QR code, the address of the website, the licence numbers, the holder and the pharmacist" width="400"> |
+![On the left the Hindi website on a phone in night mode. On the right the card for the counter, with a QR code, the licence numbers, the holder and the pharmacist](pictures/phone-and-counter-card.png)
+
+*The website in Hindi at night, and the card for the counter.*
 
 ## Asking the old bills
 
@@ -55,14 +67,14 @@ The demo runs on free AI models, with 5 questions a day for each visitor and abo
 
 Write to me at [ayushtiwariat9496@gmail.com](mailto:ayushtiwariat9496@gmail.com?subject=MediChum) and tell me which billing software you use and how many shops you have.
 
-I build each shop's version from this blueprint. It gets:
+I set up each shop's version from this blueprint, and then the shop runs it. It gets:
 
 - your shop's name, licence, pharmacist, photo and opening hours, in English and Hindi
 - an upload fitted to the stock file your billing software makes
 - your own bills and sales in place of the invented ones, so the AI answers about your shop
 - a sign-in for you and your staff, which the open demo leaves out, and backups
 
-You send me the licence details, a stock file and the bills you want to ask about. Hosting and the AI company are paid separately.
+For the set-up you send me the licence details, a stock file and the bills you want to ask about. We also agree then how later bills get in. After that you need me only for changes outside the dashboard, such as a new licence, another pharmacist or different billing software. Hosting and the AI company are paid separately.
 
 A website does not by itself make a pharmacy compliant. This page relies on news reports and a scan of the order, so please read the order, or ask your drug inspector.
 

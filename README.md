@@ -1,28 +1,67 @@
 # MediChum
 
-MediChum gives a pharmacy its own website, where customers see which medicines are in the shop this week. The shop keeps it up to date itself: once a week the shopkeeper uploads the stock file on the dashboard. The same dashboard answers questions about years of old bills.
+MediChum is a website and an AI assistant for pharmacies in Uttar Pradesh, India. Customers see which medicines a shop has this week. The shopkeeper publishes that list with one upload, and asks the AI about stock, purchases and years of old bills.
 
-**[See the website](https://medichum.vercel.app)** or **[try the shopkeeper's dashboard](https://medichum.vercel.app/dashboard)**. Both are open to everyone, without an account. To get it for your own pharmacy, [write to me](#get-it-for-your-pharmacy).
+**[See the website](https://medichum.vercel.app)** or **[try the dashboard with the AI](https://medichum.vercel.app/dashboard)**. Both are open to everyone, without an account. To get it for your own pharmacy, [write to me](#get-it-for-your-pharmacy).
 
 ![The website: a search for medicines, a pill box that shows how many days the list is still good for, and cards with opening hours, licence, pharmacist and stock date](pictures/website.png)
 
 *The demo is the blueprint for a real shop's version. Its shop, people, licences and figures are invented, and most of the medicine names are real.*
 
-## The problem
+## A problem for pharmacies all over Uttar Pradesh
 
-In October 2026 the drug administration of Uttar Pradesh told every retail pharmacy in the state to have a public website ([GKToday](https://www.gktoday.in/uttar-pradesh-orders-online-disclosure-by-pharmacies/), and [Aaj Tak](https://www.aajtak.in/uttar-pradesh/story/uttar-pradesh-fsda-pharmacy-transparency-pricing-website-ntc-dhrj-rpti-2662219-2026-10-05) in Hindi). It has to show the licence, the pharmacist with photo and registration number, and the stock, updated every week. The address and a QR code go on the counter. In December, 32 medical stores in Rampur got notices because they had no QR code ([Amar Ujala, in Hindi](https://www.amarujala.com/uttar-pradesh/rampur/notices-issued-to-32-medical-store-operators-for-failing-to-display-qr-codes-rampur-news-c-282-1-rmp1027-187533-2026-12-22)).
+In October 2026 the state's drug administration told every retail pharmacy in Uttar Pradesh to have a public website ([GKToday](https://www.gktoday.in/uttar-pradesh-orders-online-disclosure-by-pharmacies/), and [Aaj Tak](https://www.aajtak.in/uttar-pradesh/story/uttar-pradesh-fsda-pharmacy-transparency-pricing-website-ntc-dhrj-rpti-2662219-2026-10-05) in Hindi). Amar Ujala put their number at more than one lakh (100,000) in 2022. Each one has to show:
 
-The stock is the hard part. The sample shop in this demo has about 2,900 medicines in nearly 3,800 batches, far too many to type in every week. And if the list is old, a customer comes for a medicine that is no longer there.
+- its licence number, the licence holder and the address
+- the pharmacist's name, registration number and photo
+- its medicine stock, updated every week
+- the web address and a QR code at the counter
 
-## How MediChum solves it
+Inspectors are already checking. In December 2026, Amar Ujala reported notices to [52 medical stores in Amroha](https://www.amarujala.com/uttar-pradesh/amroha/action-will-be-taken-against-45-medical-store-operators-for-failing-to-display-qr-codes-at-hospital-pharmacies-jpnagar-news-c-284-1-jpn1023-179802-2026-12-11) and [32 in Rampur](https://www.amarujala.com/uttar-pradesh/rampur/notices-issued-to-32-medical-store-operators-for-failing-to-display-qr-codes-rampur-news-c-282-1-rmp1027-187533-2026-12-22) that had no QR code.
 
-| Problem | What MediChum does |
+A licence page is made once. The stock has to be right every week, and the sample shop in this demo has about 2,900 medicines in nearly 3,800 batches. Nobody can type that in every Monday.
+
+## What MediChum does about it
+
+| A pharmacy has to | Feature |
 |---|---|
-| The stock changes every week | The shopkeeper uploads the stock file. Batches are joined and expired ones left out. |
-| A wrong file could go online | The shopkeeper sees what will change before publishing, gets a warning if the list is suddenly much shorter, and can put an older list back. |
-| Customers can't tell how old a list is | The date is on the first screen. After seven days the website says that the list is late. |
-| Licence, pharmacist and QR code must be shown | Licence and pharmacist are on the first screen too, and there is a card with the QR code to print for the counter. |
-| "How much Becosules did we buy in three years?" means going through old bills | The shopkeeper types the question. The answer comes with the bills it was taken from. |
+| Show its licence and pharmacist | Both are on the first screen, with the address, opening hours and copies of the certificates. |
+| Put its stock online every week | The shopkeeper uploads the stock file from the billing software. Batches are joined and expired ones left out. |
+| Avoid publishing a wrong list | The dashboard shows what will change and warns if the list is suddenly much shorter. An older list can be put back. |
+| Keep the list fresh | Customers see its date. After seven days the website says that the list is late. |
+| Put a QR code on the counter | There is a card to print, with the QR code, the licence and the pharmacist. |
+| Reach all its customers | The website is in English and Hindi, forgives small spelling mistakes, and has a plain page for old phones. |
+| Know what to order | The dashboard counts what is out of stock, running low or about to expire. |
+| Find things in old bills | **The AI answers questions from the shop's own records.** |
+
+## The AI: ask your own records
+
+What did we pay last time, and who supplied it? The answer is in the bills, if somebody has the time to go through them. In MediChum the shopkeeper types the question, and the AI looks it up in the shop's purchases, sales, stock lists, letters and fridge logs. The chat is on every page of the dashboard.
+
+![The chat beside the overview. It answers how much Becosules was purchased in the last three years, with a table of the purchases](pictures/ask.png)
+
+| You can ask | The AI finds |
+|---|---|
+| How much Becosules did we purchase in the last 3 years? | The packs, the amount paid and every bill behind them |
+| Which supplier did we buy from most this year? | The suppliers in order, with the amounts |
+| What is running low? What expires next month? | The medicines and how many packs are left |
+| How has the MRP of Dolo 650 changed since 2017? | The price year by year |
+| When did the fridge fail, and what did we do? | The fridge log and the letters about it, even if they use other words |
+
+This is how it gets to an answer, a method known as retrieval-augmented generation (RAG):
+
+1. The AI reads the question and chooses what to look up.
+2. The database adds up the numbers. Letters and logs are searched by their words and by their meaning.
+3. The AI writes a short answer from what was found. MediChum compares every number in it with the records and marks any that is not there.
+4. The shopkeeper sees the rows below the answer and can open the bills and papers.
+
+The AI can only read, so a question never changes the stock. It is told to refuse questions that are not about the shop, and it sends health questions to a pharmacist or a doctor.
+
+The AI was tested on ten years of invented records with 2,606 purchase bills. It answered 40 of 43 questions correctly the first time, and the three misses led to changes. In another 150 searches, the right paper was among the first eight results nine times out of ten. The questions were written for this demo and only two of the 43 were in Hindi, so a real shop will find harder ones.
+
+### Use your own AI key
+
+The demo runs on free AI models, with 5 questions a day for each visitor and about 20 for everybody together. A shop can use its own API key instead, choose the model, set how many questions a day are allowed, and pay the AI company directly. The key stays on the server. Without any key, everything except free questions still works, including the ten suggested ones.
 
 ## The shop does the weekly work itself
 
@@ -34,38 +73,19 @@ After the set-up, the shop needs no help with its stock. On the dashboard, the s
 
 ![Checking a stock file before it is published: what ran out, what came back and what has another price](pictures/upload.png)
 
-Putting an older list back, looking up a medicine or an old bill, asking the AI and printing the counter card are done in the same way. You can try the upload in the demo now. It offers a sample file, and only you see what you publish.
+You can try the upload in the demo now. It offers a sample file, and only you see what you publish.
 
 ## What customers see
 
-Customers can search by medicine, composition or company, in English or Hindi. They see whether a medicine is available and its printed maximum price (MRP). Quantities and purchase prices stay with the shop.
+Customers can search by medicine, composition or company. They see whether a medicine is available and its printed maximum price (MRP). Quantities and purchase prices stay with the shop.
 
 ![On the left the Hindi website on a phone in night mode. On the right the card for the counter, with a QR code, the licence numbers, the holder and the pharmacist](pictures/phone-and-counter-card.png)
 
 *The website in Hindi at night, and the card for the counter.*
 
-## Asking the old bills
-
-The dashboard has a chat on every page. In the demo it knows ten years of invented bills, sales, stock lists and letters.
-
-![The chat beside the overview. It answers how much Becosules was purchased in the last three years, with a table of the purchases](pictures/ask.png)
-
-1. The AI reads the question and decides what to look up.
-2. The database does the search and adds up the numbers.
-3. The AI writes a short answer, and MediChum marks any number that was not in the records.
-4. The shopkeeper sees the rows below the answer and can open each bill.
-
-The AI can only read, so a question never changes the stock. It is told to refuse questions that are not about the shop, and sends health questions to a pharmacist or a doctor.
-
-In a test with 43 questions it answered 40 correctly the first time, and the three misses led to changes. The questions were written for this demo and only two were in Hindi, so a real shop will find harder ones.
-
-### Use your own AI key
-
-The demo runs on free AI models, with 5 questions a day for each visitor and about 20 for everybody together. A shop can use its own API key instead, choose the model, set how many questions a day are allowed, and pay the AI company directly. The key stays on the server. Without any key, everything except free questions still works, including the ten suggested ones.
-
 ## Get it for your pharmacy
 
-Write to me at [ayushtiwariat9496@gmail.com](mailto:ayushtiwariat9496@gmail.com?subject=MediChum) and tell me which billing software you use and how many shops you have.
+Write to me at [ayushtiwariat9496@gmail.com](mailto:ayushtiwariat9496@gmail.com?subject=MediChum) and tell me where your pharmacy is, which billing software you use and how many shops you have.
 
 I set up each shop's version from this blueprint, and then the shop runs it. It gets:
 

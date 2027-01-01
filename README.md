@@ -6,7 +6,7 @@ MediChum is a website and an AI assistant for pharmacies in Uttar Pradesh, India
 
 ![The website: a search for medicines, a pill box that shows how many days the list is still good for, and cards with opening hours, licence, pharmacist and stock date](pictures/website.png)
 
-*The demo is the blueprint for a real shop's version. Its shop, people, licences and figures are invented, and most of the medicine names are real.*
+*MediChum as you see it here is the blueprint for a real shop's version. The shop, people, licences and figures are invented, and most of the medicine names are real.*
 
 ## A problem for pharmacies all over Uttar Pradesh
 
@@ -19,7 +19,7 @@ In October 2026 the state's drug administration told every retail pharmacy in Ut
 
 Inspectors are already checking. In December 2026, Amar Ujala reported notices to [52 medical stores in Amroha](https://www.amarujala.com/uttar-pradesh/amroha/action-will-be-taken-against-45-medical-store-operators-for-failing-to-display-qr-codes-at-hospital-pharmacies-jpnagar-news-c-284-1-jpn1023-179802-2026-12-11) and [32 in Rampur](https://www.amarujala.com/uttar-pradesh/rampur/notices-issued-to-32-medical-store-operators-for-failing-to-display-qr-codes-rampur-news-c-282-1-rmp1027-187533-2026-12-22) that had no QR code.
 
-A licence page is made once. The stock has to be right every week, and the sample shop in this demo has about 2,900 medicines in nearly 3,800 batches. Nobody can type that in every Monday.
+A licence page is made once. The stock has to be right every week, and the sample shop in MediChum has about 2,900 medicines in nearly 3,800 batches. Nobody can type that in every Monday.
 
 ## What MediChum does about it
 
@@ -57,11 +57,11 @@ This is how it gets to an answer, a method known as retrieval-augmented generati
 
 The AI can only read, so a question never changes the stock. It is told to refuse questions that are not about the shop, and it sends health questions to a pharmacist or a doctor.
 
-The AI was tested on ten years of invented records with 2,606 purchase bills. It answered 40 of 43 questions correctly the first time, and the three misses led to changes. In another 150 searches, the right paper was among the first eight results nine times out of ten. The questions were written for this demo and only two of the 43 were in Hindi, so a real shop will find harder ones.
+The AI was tested on ten years of invented records with 2,606 purchase bills. It answered 40 of 43 questions correctly the first time, and the three misses led to changes. In another 150 searches, the right paper was among the first eight results nine times out of ten. The questions were written for these records and only two of the 43 were in Hindi, so a real shop will find harder ones.
 
 ### Use your own AI key
 
-The demo runs on free AI models, with 5 questions a day for each visitor and about 20 for everybody together. A shop can use its own API key instead, choose the model, set how many questions a day are allowed, and pay the AI company directly. The key stays on the server. Without any key, everything except free questions still works, including the ten suggested ones.
+The AI in the open dashboard runs on free models, with 5 questions a day for each visitor and about 20 for everybody together. A shop can use its own API key instead, choose the model, set how many questions a day are allowed, and pay the AI company directly. The key stays on the server. Without any key, everything except free questions still works, including the ten suggested ones.
 
 ## The shop does the weekly work itself
 
@@ -73,7 +73,7 @@ After the set-up, the shop needs no help with its stock. On the dashboard, the s
 
 ![Checking a stock file before it is published: what ran out, what came back and what has another price](pictures/upload.png)
 
-You can try the upload in the demo now. It offers a sample file, and only you see what you publish.
+You can try the upload in MediChum now. It offers a sample file, and only you see what you publish.
 
 ## What customers see
 
@@ -92,7 +92,7 @@ I set up each shop's version from this blueprint, and then the shop runs it. It 
 - your shop's name, licence, pharmacist, photo and opening hours, in English and Hindi
 - an upload fitted to the stock file your billing software makes
 - your own bills and sales in place of the invented ones, so the AI answers about your shop
-- a sign-in for you and your staff, which the open demo leaves out, and backups
+- a sign-in for you and your staff, which the open website leaves out, and backups
 
 For the set-up you send me the licence details, a stock file and the bills you want to ask about. We also agree then how later bills get in. After that you need me only for changes outside the dashboard, such as a new licence, another pharmacist or different billing software. Hosting and the AI company are paid separately.
 
@@ -102,4 +102,4 @@ A website does not by itself make a pharmacy compliant. This page relies on news
 
 The source code is not in this repository, and all rights are reserved. See [LICENSE](LICENSE).
 
-Medicine names, packs and compositions come from the [Indian Medicine Dataset](https://github.com/junioralive/Indian-Medicine-Dataset) by JuniorAlive (MIT licence). The names belong to their owners, who have nothing to do with this demo. Fonts: Plus Jakarta Sans by Tokotype and Anek Devanagari by Ek Type (SIL Open Font License 1.1).
+Medicine names, packs and compositions come from the [Indian Medicine Dataset](https://github.com/junioralive/Indian-Medicine-Dataset) by JuniorAlive (MIT licence). The names belong to their owners, who have nothing to do with MediChum. Fonts: Plus Jakarta Sans by Tokotype and Anek Devanagari by Ek Type (SIL Open Font License 1.1).
